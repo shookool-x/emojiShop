@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/* فونت یکان پروژه */
+@font-face {
+  font-family: 'yekan';
+  src: url('../fonts/BYekan.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* تنظیمات tailwind v4؛ فونت و رنگ برند به صورت متغیر تعریف شده‌اند */
+@theme {
+  --font-yekan: 'yekan', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #4f46e5;
+
+  --color-primary: #10b981;
+
+  --color-secondary: #ea580c;
+
+  --color-accent: #7c3aed;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-yekan);
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-800 antialiased;
+  }
+}
