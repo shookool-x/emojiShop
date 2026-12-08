@@ -1,34 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import DefaultLayout from '@/layouts/DefaultLayout.vue';
 import { useAuthStore } from '@/stores/auth';
-import { toPersianDigits } from '@/utils/common';
 
 const routes = [
   {
-    // صفحاتی که از layout استفاده می‌کنند
+    // صفحه اصلی مستقیماً بدون layout نمایش داده می‌شود
     path: '/',
-    component: DefaultLayout,
-    redirect: { name: 'page-1' },
-    children: [
-      {
-        path: 'page-1',
-        name: 'page-1',
-        component: () => import('@/views/Page1.vue'),
-        meta: { title: `صفحه ${toPersianDigits(1)}` },
-      },
-      {
-        path: 'page-2',
-        name: 'page-2',
-        component: () => import('@/views/Page2.vue'),
-        meta: { title: `صفحه ${toPersianDigits(2)}` },
-      },
-      {
-        path: 'page-3',
-        name: 'page-3',
-        component: () => import('@/views/Page3.vue'),
-        meta: { title: `صفحه ${toPersianDigits(3)}` },
-      },
-    ],
+    name: 'home',
+    component: () => import('@/views/emojis/EmojisView.vue'),
+    meta: { title: 'صفحه اصلی' },
   },
   {
     // صفحه 401 بدون layout
