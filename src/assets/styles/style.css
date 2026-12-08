@@ -13,13 +13,40 @@
 @theme {
   --font-yekan: 'yekan', ui-sans-serif, system-ui, sans-serif;
 
+  /* طیف رنگی برند (بر پایه‌ی ایندیگو) */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+  --color-brand-950: #1e1b4b;
   --color-brand: #4f46e5;
 
   --color-primary: #10b981;
 
   --color-secondary: #ea580c;
 
+  /* طیف رنگی اکسنت (بر پایه‌ی ویولت) */
+  --color-accent-50: #f5f3ff;
+  --color-accent-100: #ede9fe;
+  --color-accent-200: #ddd6fe;
+  --color-accent-300: #c4b5fd;
+  --color-accent-400: #a78bfa;
+  --color-accent-500: #8b5cf6;
+  --color-accent-600: #7c3aed;
+  --color-accent-700: #6d28d9;
+  --color-accent-800: #5b21b6;
+  --color-accent-900: #4c1d95;
+  --color-accent-950: #2e1065;
   --color-accent: #7c3aed;
+
+  /* سایه‌ی نرم برای هیرو و کارت‌ها */
+  --shadow-soft: 0 20px 45px -20px rgb(79 70 229 / 0.45);
 }
 
 @layer base {
