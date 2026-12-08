@@ -7,6 +7,17 @@ const products = ref([]);
 const isLoading = ref(true);
 const errorMessage = ref('');
 
+// وضعیت فیلترها؛ فعلاً فقط برای فرم جستجو نگه‌داری می‌شود.
+const searchQuery = ref('');
+const mood = ref('');
+const minRating = ref('');
+const minPrice = ref('');
+const maxPrice = ref('');
+const sort = ref('newest');
+
+// گزینه‌های مود؛ مقادیر با داده‌ی API هم‌شکل هستند.
+const moodOptions = ['شاد', 'غمگین', 'عصبانی', 'آرام', 'هیجان‌زده', 'عاشقانه'];
+
 // دریافت محصولات از API و مدیریت سه حالت بارگذاری، خطا و خالی
 const loadProducts = async () => {
   isLoading.value = true;
@@ -51,6 +62,99 @@ onMounted(loadProducts);
         </div>
       </div>
     </section>
+
+  <!-- بخش جستجو و فیلترها -->
+  <section class="mx-auto mt-6 w-full max-w-5xl px-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- جستجوی نام -->
+        <label class="block">
+          <span class="mb-1.5 block text-xs font-bold text-slate-600">جستجوی نام</span>
+          <div class="relative">
+            <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-slate-400">
+              🔍
+            </span>
+            <input
+              v-model="searchQuery"
+              type="search"
+              autocomplete="off"
+              placeholder="مثلاً ربات"
+              class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 ps-9 pe-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+            />
+          </div>
+        </label>
+
+        <!-- مود -->
+        <label class="block">
+          <span class="mb-1.5 block text-xs font-bold text-slate-600">مود</span>
+          <select
+            v-model="mood"
+            class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+          >
+            <option value="">همه مودها</option>
+            <option v-for="item in moodOptions" :key="item" :value="item">{{ item }}</option>
+          </select>
+        </label>
+
+        <!-- حداقل نمره -->
+        <label class="block">
+          <span class="mb-1.5 block text-xs font-bold text-slate-600">حداقل نمره</span>
+          <select
+            v-model="minRating"
+            class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+          >
+            <option value="">همه نمره‌ها</option>
+            <option value="4">۴ و بالاتر</option>
+            <option value="3">۳ و بالاتر</option>
+            <option value="2">۲ و بالاتر</option>
+            <option value="1">۱ و بالاتر</option>
+          </select>
+        </label>
+
+        <!-- قیمت از -->
+        <label class="block">
+          <span class="mb-1.5 block text-xs font-bold text-slate-600">قیمت از (تومان)</span>
+          <input
+            v-model="minPrice"
+            type="number"
+            min="0"
+            inputmode="numeric"
+            placeholder="حداقل"
+            class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+          />
+        </label>
+
+        <!-- قیمت تا -->
+        <label class="block">
+          <span class="mb-1.5 block text-xs font-bold text-slate-600">تا (تومان)</span>
+          <input
+            v-model="maxPrice"
+            type="number"
+            min="0"
+            inputmode="numeric"
+            placeholder="حداکثر"
+            class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+          />
+        </label>
+
+        <!-- مرتب‌سازی -->
+        <label class="block">
+          <span class="mb-1.5 block text-xs font-bold text-slate-600">مرتب‌سازی</span>
+          <select
+            v-model="sort"
+            class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+          >
+            <option value="newest">جدیدترین</option>
+            <option value="rating">بالاترین امتیاز</option>
+            <option value="price-asc">ارزان‌ترین</option>
+            <option value="price-desc">گران‌ترین</option>
+            <option value="name">نام (الفبا)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
   <section class="mx-auto min-h-screen w-full max-w-5xl p-6">
     <!-- حالت بارگذاری -->
     <div v-if="isLoading" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
