@@ -7,6 +7,11 @@ export const useAuthStore = defineStore('auth', () => {
   // توکن از localStorage خوانده می‌شود تا بعد از رفرش هم باقی بماند.
   const token = ref(localStorage.getItem(TOKEN_KEY) ?? '');
 
+  const AmirTestRef = ref(0);
+  const AmirPlus = () => {
+    rostamiTestRef.value++;
+  };
+
   const isAuthenticated = computed(() => Boolean(token.value));
 
   const setToken = (value) => {
@@ -23,5 +28,5 @@ export const useAuthStore = defineStore('auth', () => {
     setToken('');
   };
 
-  return { token, isAuthenticated, setToken, clearToken };
+  return { token, isAuthenticated, setToken, clearToken, AmirTestRef, AmirPlus };
 });
