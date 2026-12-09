@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
+import AppHeader from '@/components/layout/AppHeader.vue';
 import ProductCard from '@/components/views/ProductCard.vue';
 import { getEmojis } from '@/services/emojiService';
 
@@ -39,6 +40,8 @@ onMounted(loadProducts);
 </script>
 
 <template>
+  <AppHeader />
+
   <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-accent-700 px-6 py-8 text-white shadow-soft sm:px-8">
       <div class="pointer-events-none absolute -top-20 -end-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
       <div class="pointer-events-none absolute -bottom-24 start-1/3 h-64 w-64 rounded-full bg-white/10 blur-3xl" />

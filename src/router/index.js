@@ -10,6 +10,12 @@ const routes = [
     meta: { title: 'صفحه اصلی' },
   },
   {
+    path: '/cart',
+    name: 'cart',
+    component: () => import('@/views/cart/CartView.vue'),
+    meta: { title: 'سبد خرید', requiresAuth: true },
+  },
+  {
     // صفحه 401 بدون layout
     path: '/unauthorized',
     name: 'unauthorized',
