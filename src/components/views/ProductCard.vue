@@ -12,7 +12,7 @@ const props = defineProps({
 
 const cartStore = useCartStore();
 
-const isUpdating = ref(false);
+const isRemoving = ref(false);
 const errorMessage = ref('');
 
 // قیمت با جداکننده‌ی هزارگان و رقم فارسی نمایش داده می‌شود.
@@ -25,29 +25,50 @@ const quantity = computed(() => cartStore.getItemQuantity(props.product.id));
 
 const canIncrement = computed(() => quantity.value < Number(props.product.stock));
 
-const runAction = async (action) => {
-  if (isUpdating.value) {
+// افزودن و تغییر تعداد بدون قفل‌کردن دکمه‌ها انجام می‌شود تا کاربر بتواند سریع کلیک کند.
+const handleAdd = async () => {
+  if (isRemoving.value) {
     return;
   }
 
-  isUpdating.value = true;
   errorMessage.value = '';
 
   try {
-    await action();
+    await cartStore.addItem(props.product);
+  } catch (error) {
+    console.error(error.response?.data ?? error);
+    errorMessage.value = 'به‌روزرسانی سبد خرید ناموفق بود.';
+  }
+};
+
+const handleIncrement = () => {
+  errorMessage.value = '';
+  cartStore.incrementItem(props.product.id);
+};
+
+const handleDecrement = async () => {
+  if (isRemoving.value) {
+    return;
+  }
+
+  errorMessage.value = '';
+
+  if (quantity.value > 1) {
+    cartStore.decrementItem(props.product.id);
+    return;
+  }
+
+  isRemoving.value = true;
+
+  try {
+    await cartStore.decrementItem(props.product.id);
   } catch (error) {
     console.error(error.response?.data ?? error);
     errorMessage.value = 'به‌روزرسانی سبد خرید ناموفق بود.';
   } finally {
-    isUpdating.value = false;
+    isRemoving.value = false;
   }
 };
-
-const handleAdd = () => runAction(() => cartStore.addItem(props.product));
-
-const handleIncrement = () => runAction(() => cartStore.incrementItem(props.product.id));
-
-const handleDecrement = () => runAction(() => cartStore.decrementItem(props.product.id));
 </script>
 
 <template>
@@ -95,11 +116,11 @@ const handleDecrement = () => runAction(() => cartStore.decrementItem(props.prod
       <button
         v-if="quantity === 0"
         type="button"
-        :disabled="!inStock || isUpdating"
+        :disabled="!inStock || isRemoving"
         class="w-full rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white transition hover:bg-brand/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
         @click="handleAdd"
       >
-        {{ isUpdating ? 'در حال افزودن...' : inStock ? 'افزودن به سبد خرید' : 'ناموجود' }}
+        {{ isRemoving ? 'در حال حذف...' : inStock ? 'افزودن به سبد خرید' : 'ناموجود' }}
       </button>
 
       <!-- بعد از افزودن، تعداد در همان لحظه از استور خوانده می‌شود -->
@@ -109,7 +130,6 @@ const handleDecrement = () => runAction(() => cartStore.decrementItem(props.prod
       >
         <button
           type="button"
-          :disabled="isUpdating"
           aria-label="کاهش تعداد در سبد خرید"
           class="flex size-8 items-center justify-center rounded-md bg-white text-lg font-bold text-slate-700 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
           @click="handleDecrement"
@@ -123,7 +143,7 @@ const handleDecrement = () => runAction(() => cartStore.decrementItem(props.prod
 
         <button
           type="button"
-          :disabled="isUpdating || !canIncrement"
+          :disabled="!canIncrement"
           aria-label="افزایش تعداد در سبد خرید"
           class="flex size-8 items-center justify-center rounded-md bg-white text-lg font-bold text-slate-700 shadow-sm transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
           @click="handleIncrement"

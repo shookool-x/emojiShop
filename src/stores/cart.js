@@ -21,7 +21,7 @@ export const useCartStore = defineStore('cart', () => {
   const pendingQuantities = new Map();
   const syncTimers = new Map();
   const inFlightIds = new Set();
-  const creatingIds = new Set();
+  const creatingPromises = new Map();
 
   const itemCount = computed(() =>
     items.value.reduce((total, item) => total + Number(item.quantity), 0),
@@ -102,7 +102,7 @@ export const useCartStore = defineStore('cart', () => {
 
   // فقط مقدار نهایی هر محصول را یک‌بار به API می‌فرستد.
   const syncQuantity = async (emojiId) => {
-    if (inFlightIds.has(emojiId) || creatingIds.has(emojiId)) {
+    if (inFlightIds.has(emojiId) || creatingPromises.has(emojiId)) {
       return;
     }
 
@@ -180,10 +180,12 @@ export const useCartStore = defineStore('cart', () => {
     }
 
     items.value = [...items.value, { quantity: 1, emoji: mapEmoji(emoji) }];
-    creatingIds.add(emoji.id);
+
+    const createPromise = addCartItem({ emojiId: emoji.id, quantity: 1 });
+    creatingPromises.set(emoji.id, createPromise);
 
     try {
-      await addCartItem({ emojiId: emoji.id, quantity: 1 });
+      await createPromise;
       setConfirmed(emoji.id, 1);
     } catch (error) {
       // اگر ساخت قلم ناموفق بود، تغییرات در انتظار هم کنار گذاشته می‌شوند.
@@ -192,7 +194,7 @@ export const useCartStore = defineStore('cart', () => {
       items.value = items.value.filter((item) => item.emoji.id !== emoji.id);
       throw error;
     } finally {
-      creatingIds.delete(emoji.id);
+      creatingPromises.delete(emoji.id);
 
       if (pendingQuantities.has(emoji.id)) {
         scheduleSync(emoji.id);
@@ -234,8 +236,18 @@ export const useCartStore = defineStore('cart', () => {
     cancelPendingSync(emojiId);
     clearSyncError(emojiId);
 
+    const pendingCreate = creatingPromises.get(emojiId);
     const removedItem = items.value[index];
     items.value = items.value.filter((item) => item.emoji.id !== emojiId);
+
+    // اگر درخواست ساخت اولیه هنوز تمام نشده، اول منتظر نتیجه‌اش می‌مانیم تا ترتیب API حفظ شود.
+    if (pendingCreate) {
+      try {
+        await pendingCreate;
+      } catch {
+        return;
+      }
+    }
 
     try {
       await deleteCartItem(emojiId);
