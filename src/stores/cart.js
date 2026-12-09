@@ -23,9 +23,13 @@ export const useCartStore = defineStore('cart', () => {
   const inFlightIds = new Set();
   const creatingPromises = new Map();
   const isOpen = ref(false);
-
   const toggleOpen = () => {
     isOpen.value = !isOpen.value;
+  };
+
+  const amirTestRef = ref(0);
+  const amirPlus = () => {
+    amirTestRef.value++;
   };
 
   const itemCount = computed(() =>
@@ -259,11 +263,7 @@ export const useCartStore = defineStore('cart', () => {
       await deleteCartItem(emojiId);
       confirmedQuantities.delete(emojiId);
     } catch (error) {
-      items.value = [
-        ...items.value.slice(0, index),
-        removedItem,
-        ...items.value.slice(index),
-      ];
+      items.value = [...items.value.slice(0, index), removedItem, ...items.value.slice(index)];
       throw error;
     }
   };
@@ -283,5 +283,7 @@ export const useCartStore = defineStore('cart', () => {
     decrementItem,
     removeItem,
     toggleOpen,
+    amirTestRef,
+    amirPlus,
   };
 });
