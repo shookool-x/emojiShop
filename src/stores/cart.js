@@ -22,9 +22,14 @@ export const useCartStore = defineStore('cart', () => {
   const syncTimers = new Map();
   const inFlightIds = new Set();
   const creatingPromises = new Map();
+  const isOpen = ref(false);
+  const toggleOpen = () => {
+    isOpen.value = !isOpen.value;
+  };
+
   const amirTestRef = ref(0);
   const amirPlus = () => {
-    rostamiTestRef.value++;
+    amirTestRef.value++;
   };
   const hosseinDouzandeh = ref(0);
   const hosseinPlus = () => {
@@ -190,6 +195,7 @@ export const useCartStore = defineStore('cart', () => {
     items.value = [...items.value, { quantity: 1, emoji: mapEmoji(emoji) }];
 
     const createPromise = addCartItem({ emojiId: emoji.id, quantity: 1 });
+    
     creatingPromises.set(emoji.id, createPromise);
 
     try {
@@ -269,6 +275,7 @@ export const useCartStore = defineStore('cart', () => {
   return {
     items,
     isLoading,
+    isOpen,
     itemCount,
     totalPrice,
     isEmpty,
@@ -279,6 +286,7 @@ export const useCartStore = defineStore('cart', () => {
     incrementItem,
     decrementItem,
     removeItem,
+    toggleOpen,
     amirTestRef,
     amirPlus,
     hosseinDouzandeh,
