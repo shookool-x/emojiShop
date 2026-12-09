@@ -22,7 +22,7 @@ export const mapEmojiDetail = (emoji) => ({
   comments: (emoji.comments ?? []).map(mapComment),
 });
 
-export const mapCart = ({ items }) =>
+export const mapCart = ({ items = [] } = {}) =>
   items.map(({ quantity, emoji }) => ({ quantity, emoji: mapEmoji(emoji) }));
 
 export const mapOrder = (order) => ({ ...order });
