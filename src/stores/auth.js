@@ -7,13 +7,6 @@ export const useAuthStore = defineStore('auth', () => {
   // توکن از localStorage خوانده می‌شود تا بعد از رفرش هم باقی بماند.
   const token = ref(localStorage.getItem(TOKEN_KEY) ?? '');
 
-  // شمارنده ساده
-  const counter = ref(0);
-
-  const incrementCounter = () => {
-    counter.value++;
-  };
-
   const isAuthenticated = computed(() => Boolean(token.value));
 
   const setToken = (value) => {
@@ -30,5 +23,5 @@ export const useAuthStore = defineStore('auth', () => {
     setToken('');
   };
 
-  return { token, counter, isAuthenticated, setToken, clearToken, incrementCounter };
+  return { token, isAuthenticated, setToken, clearToken };
 });

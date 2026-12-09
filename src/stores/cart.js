@@ -22,6 +22,14 @@ export const useCartStore = defineStore('cart', () => {
   const syncTimers = new Map();
   const inFlightIds = new Set();
   const creatingPromises = new Map();
+  const amirTestRef = ref(0);
+  const amirPlus = () => {
+    rostamiTestRef.value++;
+  };
+  const hosseinDouzandeh = ref(0);
+  const hosseinPlus = () => {
+    hosseinTestRef.value++;
+  };
 
   const itemCount = computed(() =>
     items.value.reduce((total, item) => total + Number(item.quantity), 0),
@@ -253,11 +261,7 @@ export const useCartStore = defineStore('cart', () => {
       await deleteCartItem(emojiId);
       confirmedQuantities.delete(emojiId);
     } catch (error) {
-      items.value = [
-        ...items.value.slice(0, index),
-        removedItem,
-        ...items.value.slice(index),
-      ];
+      items.value = [...items.value.slice(0, index), removedItem, ...items.value.slice(index)];
       throw error;
     }
   };
@@ -275,5 +279,9 @@ export const useCartStore = defineStore('cart', () => {
     incrementItem,
     decrementItem,
     removeItem,
+    amirTestRef,
+    amirPlus,
+    hosseinDouzandeh,
+    hosseinPlus,
   };
 });
